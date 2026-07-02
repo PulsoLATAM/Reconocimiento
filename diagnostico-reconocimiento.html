@@ -689,7 +689,6 @@ const QUESTIONS = [
 // ════════════════════════════════════════
 
 const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbw9akx6_XLl9zNvykHoCgNJmDyv2D1PCZVti1xQ7y2M9PIJloqYHswAuODZgdtzh_l2Kw/exec';
-
 // ════════════════════════════════════════
 // STATE
 // ════════════════════════════════════════
@@ -729,11 +728,12 @@ function updateTeamPreview() {
 // ════════════════════════════════════════
 
 async function apiPost(payload) {
-  const res = await fetch(SCRIPT_URL, {
+  await fetch(SCRIPT_URL, {
     method: 'POST',
+    mode: 'no-cors',
     body: JSON.stringify(payload)
   });
-  return res.json();
+  // no-cors: la respuesta es opaca pero el dato llega a Sheets igual
 }
 
 async function apiGetTeam(team) {
